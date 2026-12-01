@@ -1,12 +1,15 @@
 // Original service information, localized for three distinct search intents.
+const assistanceUpdated = "2026-12-01";
+
 module.exports = {
   assistance: {
     hy: {
+      updated: assistanceUpdated,
       title: "Անձնական տուրիստական ասիստենտ․ տեղական օգնություն | արմմեյթ",
       description:
         "Անձնական տեղացի ասիստենտ Հայաստանում՝ խորհուրդներ, տրանսպորտի կազմակերպում, ամրագրումներ և հաղորդակցման օգնություն։ Առցանց աջակցություն՝ անհատական առաջարկով։",
       h1: "Անձնական ասիստենտ և աջակցություն տուրիստներին Հայաստանում",
-      lead: "Ինքնուրույն ճանապարհորդելու ազատությունը պահիր քեզ։ Տեղական հարցերը՝ երթուղուց ու ռեստորանից մինչև թարգմանություն և կազմակերպչական դժվարություններ, քննարկիր քո անձնական ասիստենտի հետ։",
+      lead: "Հայաստան այցիդ ցանկացած հարցով սկսիր քո անձնական ասիստենտից։ Կօգնենք պլանավորել ուղևորությունը, կողմնորոշվել անսպասելի իրավիճակում կամ գտնել ճիշտ մասնագետին, եթե տեղական օգնության կարիք ունենաս։",
       sections: [
         {
           title: "Երբ ես Հայաստանում առաջին անգամ",
@@ -63,11 +66,12 @@ module.exports = {
       ],
     },
     ru: {
+      updated: assistanceUpdated,
       title: "Личный ассистент в Армении — поддержка в поездке | арммейт",
       description:
         "Личный помощник туриста в Армении: местные рекомендации, транспорт, бронирования и помощь с общением. Онлайн-поддержка и индивидуальное предложение от арммейта.",
       h1: "Помощь туристам в Армении: твой личный местный ассистент",
-      lead: "Путешествуй самостоятельно, сохраняя надёжный местный контакт. Ассистент поможет разобраться с маршрутом, транспортом, бронированием или бытовой ситуацией, когда тебе нужна поддержка в Армении.",
+      lead: "Начни с личного ассистента, какой бы вопрос ни возник о поездке в Армению. Поможем составить планы, разобраться в неожиданной ситуации или найти нужного специалиста на месте.",
       sections: [
         {
           title: "Когда ты впервые приезжаешь в Армению",
@@ -124,11 +128,12 @@ module.exports = {
       ],
     },
     en: {
+      updated: assistanceUpdated,
       title: "Personal Travel Assistant in Armenia — Local Support | ARMMATE",
       description:
         "Personal travel assistance in Armenia: local recommendations, transport and reservation help, and everyday communication support. Get an individual offer.",
       h1: "A personal travel assistant for your visit to Armenia",
-      lead: "Keep the freedom to explore independently, with one reliable local contact. Talk through your plans and get practical help with transport, reservations, communication and everyday situations in Armenia.",
+      lead: "Start with your personal assistant for any question about your visit to Armenia. We can help you plan, deal with something unexpected, or find the right local service or specialist.",
       sections: [
         {
           title: "A local contact when Armenia is new to you",

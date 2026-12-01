@@ -1,12 +1,15 @@
 // First-party business information. Keep claims aligned with the agreed service.
+const aboutUpdated = "2026-12-01";
+
 module.exports = {
   about: {
     hy: {
+      updated: aboutUpdated,
       title: "արմմեյթի մասին․ անձնական աջակցություն զբոսաշրջիկներին",
       description:
         "Ծանոթացիր արմմեյթին՝ Հայաստանում քո անձնական ասիստենտին։ Տեղական խորհուրդներ, ամրագրումների ու տրանսպորտի օգնություն և ընտրովի ուղեկցում՝ քո կարիքներով։",
       h1: "Ի՞նչ է արմմեյթը և ինչպես է օգնում Հայաստանում",
-      lead: "արմմեյթը Հայաստան այցելող զբոսաշրջիկների անձնական աջակցության ծառայություն է։ Քո հիմնական կապը տեղացի ասիստենտն է՝ WhatsApp-ում կամ Telegram-ում։ Անձնական ուղեկցումը կարող ես ընտրել առանձին՝ ըստ քո ծրագրի։",
+      lead: "արմմեյթը քո առաջին տեղացի կապն է Հայաստան այցիդ հետ կապված ցանկացած հարցի համար։ Գրիր անձնական ասիստենտին WhatsApp-ով կամ Telegram-ով՝ այցից առաջ կամ դրա ընթացքում։ Անձնական ուղեկցումը կարող ես համաձայնեցնել առանձին։",
       sections: [
         {
           title: "Մեկ տեղացի կապ՝ քո ճանապարհորդության ընթացքում",
@@ -52,8 +55,12 @@ module.exports = {
           "Ոչ։ Քո ծրագրի հիման վրա քննարկում ենք անհրաժեշտ աջակցությունը և անհատական գինը։ Կարող ես ճանապարհորդել ինքնուրույն։",
         ],
         [
-          "Կարո՞ղ եմ դիմել մինչև Հայաստան գալը։",
-          "Այո։ Նախապես գրիր այցիդ օրերն ու քո կարիքները, որպեսզի քննարկենք պլանավորումը, աջակցությունն ու առաջարկը։",
+          "Կարո՞ղ եմ անձնական ասիստենտի դիմել մինչև Հայաստան կարճ այցը։",
+          "Այո։ Կարող ես գրել արտերկրից՝ նշելով այցիդ օրերը, նախընտրած հաղորդակցման լեզուն ու ինչում օգնություն է պետք։ Կքննարկենք՝ ինչպես օգնել, օրինակ՝ նախապես գտնել օդանավակայանից տեղափոխման տարբերակ կամ այցի ընթացքում պարզել հյուրանոցի ամրագրման հարցը։",
+        ],
+        [
+          "Կարո՞ղ եմ արմմեյթին գրել նաև վիզայի, փաստաթղթերի կամ բժշկական հարցով։",
+          "Այո։ Ասա՝ ինչ օգնություն է պետք։ Մենք կարող ենք օգնել գտնել համապատասխան պաշտոնական աղբյուրը, կառույցը կամ մասնագետին և կողմնորոշվել հաջորդ քայլերում։ Պաշտոնական որոշումները կայացնում է համապատասխան կառույցը, իսկ մասնագիտական խորհրդատվության համար դիմիր իրավասու մասնագետի։",
         ],
         [
           "Ինչպե՞ս կապվել հենց արմմեյթի հետ։",
@@ -62,11 +69,12 @@ module.exports = {
       ],
     },
     ru: {
+      updated: aboutUpdated,
       title: "Об арммейте — личная помощь туристам в Армении",
       description:
         "Узнай об арммейте: личный ассистент в Армении, местные советы, помощь с транспортом и бронированиями, сопровождение по договорённости. Обсуди свою поездку.",
       h1: "Что такое арммейт и как он помогает в Армении",
-      lead: "арммейт — сервис персональной помощи туристам, приезжающим в Армению. Твой основной контакт — местный ассистент в WhatsApp или Telegram. Личное сопровождение можно согласовать отдельно под твои планы.",
+      lead: "арммейт — твой первый местный контакт по любому вопросу о поездке в Армению. Напиши личному ассистенту в WhatsApp или Telegram до приезда или во время поездки. Личное сопровождение можно согласовать отдельно.",
       sections: [
         {
           title: "Один местный контакт на время поездки",
@@ -112,8 +120,12 @@ module.exports = {
           "Нет. Обсуждаем поддержку и индивидуальную цену под твои планы. Ты можешь путешествовать самостоятельно.",
         ],
         [
-          "Можно обратиться до приезда в Армению?",
-          "Да. Заранее напиши даты поездки и свои потребности, чтобы обсудить планирование, поддержку и предложение.",
+          "Можно связаться с личным ассистентом до короткой поездки в Армению?",
+          "Да. Напиши из-за рубежа, укажи даты поездки, удобный язык общения и вопросы, с которыми нужна помощь. Обсудим, как помочь, например, подобрать трансфер из аэропорта заранее или уточнить бронирование отеля во время поездки.",
+        ],
+        [
+          "Можно написать в арммейт по вопросу о визе, документах или медицине?",
+          "Да. Расскажи, какая помощь нужна. Мы можем помочь найти официальный источник, подходящую организацию или специалиста и разобраться в следующих шагах. Официальные решения принимает соответствующее учреждение, а за профессиональной консультацией обращайся к квалифицированному специалисту.",
         ],
         [
           "Как связаться именно с арммейтом?",
@@ -122,11 +134,12 @@ module.exports = {
       ],
     },
     en: {
+      updated: aboutUpdated,
       title: "About Armmate — Personal Tourist Assistance in Armenia",
       description:
         "Meet Armmate, your personal travel assistant in Armenia. Local tips, transport and reservation help, plus optional in-person support. Request an offer.",
       h1: "What is Armmate? Your personal assistant in Armenia",
-      lead: "Armmate is a personal tourist assistance service for visitors to Armenia. Your main contact is a local assistant on WhatsApp or Telegram. Optional in-person companionship is arranged separately around your plans.",
+      lead: "Armmate is your first local contact for any question about visiting Armenia. You can message a personal travel assistant on WhatsApp or Telegram before you arrive or during your stay. In-person companionship can be arranged separately.",
       sections: [
         {
           title: "One local contact while you explore",
@@ -172,8 +185,12 @@ module.exports = {
           "No. We discuss the assistance and individual price around your own plans. You can travel independently.",
         ],
         [
-          "Can I ask for help before arriving in Armenia?",
-          "Yes. Send your travel dates and needs in advance so we can discuss planning, assistance and an individual offer.",
+          "Can I contact a personal travel assistant before a short visit to Armenia?",
+          "Yes. Message Armmate from abroad with your travel dates, preferred language and what you need help with. We can discuss practical details, such as finding an airport transfer before you arrive or clarifying a hotel booking during your stay.",
+        ],
+        [
+          "Can I ask Armmate about visas, paperwork or finding medical help?",
+          "Yes. Tell us what you need and we can help you find an official source, the right office or a qualified professional and work out your next steps. Official decisions come from the relevant authority, and professional advice comes from a qualified provider.",
         ],
         [
           "How do I contact the official Armmate service?",

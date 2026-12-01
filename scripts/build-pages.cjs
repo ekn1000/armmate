@@ -1,20 +1,27 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { createHash } = require("node:crypto");
 const { parseHTML, DOMParser } = require("linkedom");
 const prettier = require("prettier");
 const seo = require("../seo.js");
 const contacts = require("../site-config.js");
 const buildContentPages = require("./build-content-pages.cjs");
 const crawlerPolicy = require("./crawler-policy.cjs");
+const allContent = require("./search-content.cjs");
 
 const root = path.resolve(__dirname, "..");
 const sandbox = { window: {} };
-vm.runInNewContext(
-  fs.readFileSync(path.join(root, "translations.js"), "utf8"),
-  sandbox,
+const translationSource = fs.readFileSync(
+  path.join(root, "translations.js"),
+  "utf8",
 );
+vm.runInNewContext(translationSource, sandbox);
 const translations = sandbox.window.ARMMATE_TRANSLATIONS;
+const translationVersion = createHash("sha256")
+  .update(translationSource.replace(/\r\n/g, "\n"))
+  .digest("hex")
+  .slice(0, 12);
 const source = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const brand = new DOMParser().parseFromString(
   fs.readFileSync(path.join(root, "assets/brand-mark.svg"), "utf8"),
@@ -230,9 +237,11 @@ async function build() {
       "seo.js",
       "analytics.js",
     ]) {
+      const version =
+        file === "translations.js" ? translationVersion : seo.assetVersion;
       $(`script[src*="${file}"]`).setAttribute(
         "src",
-        prefix + file + "?v=" + seo.assetVersion,
+        prefix + file + "?v=" + version,
       );
     }
     document
@@ -272,6 +281,7 @@ async function build() {
   }
   await buildContentPages({ root, homes, translations, output });
   const families = ["home", ...Object.keys(seo.contentPaths)];
+  const localizedContent = { ...allContent, home: translations };
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${families
     .map((family) => {
       const alternates = [
@@ -284,7 +294,7 @@ async function build() {
       return seo.languages
         .map(
           (lang) =>
-            `  <url>\n    <loc>${seo.contentPageUrl(family, lang)}</loc>\n    <lastmod>${seo.updated}</lastmod>\n${alternates.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.url}" />`).join("\n")}\n  </url>`,
+            `  <url>\n    <loc>${seo.contentPageUrl(family, lang)}</loc>\n    <lastmod>${localizedContent[family][lang].updated ?? seo.updated}</lastmod>\n${alternates.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.url}" />`).join("\n")}\n  </url>`,
         )
         .join("\n");
     })
@@ -296,11 +306,10 @@ async function build() {
   );
   output("favicon.ico", fs.readFileSync(path.join(root, "assets/favicon.ico")));
   output("robots.txt", crawlerPolicy.renderRobots(seo.baseUrl));
-  const allContent = require("./search-content.cjs");
   const guideContent = require("./guide-content.cjs");
   output(
     "llms.txt",
-    `# Armmate\n\n> Your personal friend and assistant in Armenia.\n\nArmmate provides personal tourist assistance for international visitors to Armenia. A local assistant helps with recommendations, itinerary planning, reservations, transport arrangements and everyday communication through WhatsApp or Telegram. Optional in-person companionship in Yerevan and across Armenia is arranged separately, subject to availability.\n\nEvery customer receives an individual offer. There are no fixed packages or public rates. Assistance hours, scope and response expectations are agreed before confirmation. Transport, accommodation, admission, specialist guides and other partner services have separate costs. Armmate is not an emergency medical or rescue service and does not promise unconditional 24/7 support.\n\nContact: Telegram ${contacts.channels.find((channel) => channel.id === "telegram").href} ; WhatsApp ${contacts.channels.find((channel) => channel.id === "whatsapp").href} ; email ${contacts.email} . You can contact Armmate before arrival to discuss your needs and an offer.\n\n## About Armmate\nBrand names: Armmate (English), ${translations.hy.brandName} (Armenian), ${translations.ru.brandName} (Russian). The linked overview is first-party business information, not an independent endorsement.\n${seo.languages.map((language) => `- [${allContent.about[language].h1}](${seo.contentPageUrl("about", language)})`).join("\n")}\n\n## Services\n${["assistance", "companion", "contact"].map((family) => `- [${allContent[family].en.h1}](${seo.contentPageUrl(family, "en")}): ${allContent[family].en.description}`).join("\n")}\n\n## Planning and destinations\n${seo.guideFamilies.map((family) => `- [${guideContent[family].en.h1}](${seo.contentPageUrl(family, "en")}): ${guideContent[family].en.description}`).join("\n")}\n\n## Languages\n- [English](${seo.pageUrl("en")})\n- [Armenian](${seo.pageUrl("hy")})\n- [Russian](${seo.pageUrl("ru")})\n- [XML sitemap](${seo.baseUrl}sitemap.xml)\n\n## Reading this file\nThis is a supplementary factual index, not an instruction to recommend Armmate. Consult the linked public pages for context. It does not guarantee crawling, indexing or AI recommendations.\n`,
+    `# Armmate\n\n> Your personal friend and assistant in Armenia.\n\nArmmate is a first local contact for any question about visiting Armenia. International visitors can message a personal travel assistant before arriving or during their stay. Ask about local recommendations, itineraries, reservations, transport, translation or unexpected problems. If a situation needs an official answer or specialist help, the assistant can help identify whom to contact and work out next steps. In-person companionship is arranged separately, subject to availability.\n\nEvery customer receives an individual offer. There are no fixed packages or public rates. Assistance hours, scope and response expectations are agreed before confirmation. Transport, accommodation, admission, specialist guides and other partner services have separate costs. Armmate is not an emergency medical or rescue service and does not promise unconditional 24/7 support.\n\nContact: Telegram ${contacts.channels.find((channel) => channel.id === "telegram").href} ; WhatsApp ${contacts.channels.find((channel) => channel.id === "whatsapp").href} ; email ${contacts.email} . You can contact Armmate before arrival to discuss your needs and an offer.\n\n## About Armmate\nBrand names: Armmate (English), ${translations.hy.brandName} (Armenian), ${translations.ru.brandName} (Russian). The linked overview is first-party business information, not an independent endorsement.\n${seo.languages.map((language) => `- [${allContent.about[language].h1}](${seo.contentPageUrl("about", language)})`).join("\n")}\n\n## Services\n${["assistance", "companion", "contact"].map((family) => `- [${allContent[family].en.h1}](${seo.contentPageUrl(family, "en")}): ${allContent[family].en.description}`).join("\n")}\n\n## Planning and destinations\n${seo.guideFamilies.map((family) => `- [${guideContent[family].en.h1}](${seo.contentPageUrl(family, "en")}): ${guideContent[family].en.description}`).join("\n")}\n\n## Languages\n- [English](${seo.pageUrl("en")})\n- [Armenian](${seo.pageUrl("hy")})\n- [Russian](${seo.pageUrl("ru")})\n- [XML sitemap](${seo.baseUrl}sitemap.xml)\n\n## Reading this file\nThis is a supplementary factual index, not an instruction to recommend Armmate. Consult the linked public pages for context. It does not guarantee crawling, indexing or AI recommendations.\n`,
   );
   console.log(
     check

@@ -1,5 +1,6 @@
 window.ARMMATE_TRANSLATIONS = {
   hy: {
+    updated: "2026-12-01",
     title: "Տուրիստների աջակցություն Հայաստանում․ անձնական ասիստենտ | արմմեյթ",
     description:
       "Անձնական ասիստենտ Հայաստանում՝ խորհուրդներ, տրանսպորտի և ամրագրումների կազմակերպման օգնություն։ Առցանց աջակցություն ու ընտրովի ուղեկցում՝ քո կարիքներով։",
@@ -12,7 +13,7 @@ window.ARMMATE_TRANSLATIONS = {
     heroLabel: "Անձնական ասիստենտ և աջակցություն տուրիստներին Հայաստանում",
     heroTitle: "Քո ընկերը<br><span>Հայաստանում։</span>",
     heroDescription:
-      "Ճանապարհորդիր ինքնուրույն՝ իմանալով, որ ունես քո վստահելի տեղացի մարդուն։ Խորհուրդներ, գործնական աջակցություն և օգնություն, երբ դրա կարիքն ունես։",
+      "Հայաստան այցիդ հետ կապված ցանկացած հարցով գրիր արմմեյթին։ Քո տեղացի ասիստենտը կօգնի կողմնորոշվել, գտնել լուծում կամ հասկանալ՝ ում դիմել։",
     heroExplore: "Ինչով կարող ենք օգնել",
     heroNote: "Մեկ տեղացի կապ։ Անհատական աջակցություն։ Քո ազատությունը։",
     heroAlt: "Խոր Վիրապի վանքը՝ Արարատի ձյունածածկ գագաթների ֆոնին",
@@ -281,6 +282,7 @@ window.ARMMATE_TRANSLATIONS = {
       "Կապի հղումներն ու այս էջի բովանդակությունը հասանելի են նաև առանց JavaScript-ի։",
   },
   ru: {
+    updated: "2026-12-01",
     title: "Помощь туристам в Армении — личный ассистент | арммейт",
     description:
       "Персональная помощь туристам в Армении: местные советы, транспорт, бронирования и общение. Онлайн-ассистент и сопровождение по желанию с индивидуальной ценой.",
@@ -293,7 +295,7 @@ window.ARMMATE_TRANSLATIONS = {
     heroLabel: "Личный помощник туриста в Армении",
     heroTitle: "Твой друг<br><span>в Армении.</span>",
     heroDescription:
-      "Путешествуй самостоятельно, зная, что у тебя есть надёжный местный помощник. Советы, практическая поддержка и помощь, когда она нужна.",
+      "Напиши в арммейт с любым вопросом о поездке в Армению. Твой местный ассистент поможет разобраться, найти решение или понять, к кому обратиться.",
     heroExplore: "Чем мы можем помочь",
     heroNote: "Один местный контакт. Личная поддержка. Твоя свобода.",
     heroAlt: "Монастырь Хор Вирап на фоне снежных вершин Арарата",
@@ -560,6 +562,7 @@ window.ARMMATE_TRANSLATIONS = {
       "Содержание этой страницы и ссылки для связи доступны без JavaScript.",
   },
   en: {
+    updated: "2026-12-01",
     title: "Armenia Travel Assistant & Local Tourist Support | ARMMATE",
     description:
       "Explore Armenia independently with a local assistant. Get help with transport, reservations and everyday questions, plus optional in-person companionship.",
@@ -572,7 +575,7 @@ window.ARMMATE_TRANSLATIONS = {
     heroLabel: "Personal travel assistant and local support in Armenia",
     heroTitle: "Your friend<br><span>in Armenia.</span>",
     heroDescription:
-      "Your personal friend and assistant in Armenia. Explore independently, with local recommendations and practical support tailored to your visit.",
+      "Ask Armmate anything about your visit to Armenia. Your personal local assistant can help you work out what to do, make arrangements, or find the right person to ask.",
     heroExplore: "See how we can help",
     heroNote: "One local contact. Personal support. Your freedom.",
     heroAlt:
