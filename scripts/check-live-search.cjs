@@ -3,6 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { parseHTML, DOMParser } = require("linkedom");
 const seo = require("../seo.js");
+const { verifiedProfiles } = require("../site-config.js");
 const {
   root,
   canonicalEntries,
@@ -174,13 +175,24 @@ async function checkLive({ fetchImpl = fetch, log = console.log } = {}) {
             new URL("favicon.png", seo.baseUrl).href,
         `${entry.url}: stable raster favicon missing`,
       );
-      const graph = JSON.parse(
+      const schema = JSON.parse(
         document.querySelector("#structured-data")?.textContent || "null",
       );
-      check(
-        Array.isArray(graph?.["@graph"]),
-        `${entry.url}: structured data missing`,
+      const graph = schema?.["@graph"];
+      if (!Array.isArray(graph)) {
+        errors.push(`${entry.url}: structured data missing`);
+        return row;
+      }
+      const organization = graph.find(
+        (node) => node?.["@type"] === "Organization",
       );
+      for (const profile of verifiedProfiles) {
+        check(
+          Array.isArray(organization?.sameAs) &&
+            organization.sameAs.includes(profile),
+          `${entry.url}: Organization is missing verified profile ${profile}`,
+        );
+      }
     } catch (error) {
       errors.push(`${entry.url}: ${error.message}`);
     }
@@ -188,31 +200,32 @@ async function checkLive({ fetchImpl = fetch, log = console.log } = {}) {
   });
   log(`Public canonical pages checked: ${pages.length}`);
 
-  for (const agent of [
-    "Googlebot",
-    "bingbot",
-    "OAI-SearchBot",
-    "PerplexityBot",
-    "Claude-SearchBot",
-  ]) {
+  const searchPagesByAgent = {
+    Googlebot: seo.pageUrl("hy"),
+    bingbot: seo.pageUrl("en"),
+    YandexBot: seo.contentPageUrl("about", "ru"),
+    "OAI-SearchBot": seo.contentPageUrl("about", "en"),
+    PerplexityBot: seo.contentPageUrl("about", "en"),
+    "Claude-SearchBot": seo.contentPageUrl("about", "en"),
+  };
+  for (const [agent, url] of Object.entries(searchPagesByAgent)) {
     check(
-      allowedByRobots(robots, agent, "/en/"),
-      `${agent}: search page blocked by robots.txt`,
+      allowedByRobots(robots, agent, new URL(url).pathname),
+      `${agent}: ${url} blocked by robots.txt`,
     );
     try {
-      const response = await get(seo.pageUrl("en"), agent);
+      const response = await get(url, agent);
       const html = await response.text();
       const { document } = parseHTML(html);
       check(
         response.ok &&
           document.querySelector("#structured-data") &&
-          document.querySelector('link[rel="canonical"]')?.href ===
-            seo.pageUrl("en"),
-        `${agent}: public request was blocked or returned a challenge`,
+          document.querySelector('link[rel="canonical"]')?.href === url,
+        `${agent}: ${url} was blocked or returned an unexpected page`,
       );
-      observations.push({ userAgent: agent, status: response.status });
+      observations.push({ userAgent: agent, url, status: response.status });
     } catch {
-      errors.push(`${agent}: public request failed`);
+      errors.push(`${agent}: ${url} request failed`);
     }
   }
   check(

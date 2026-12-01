@@ -220,22 +220,44 @@ test("live monitoring accepts a healthy site without contacting external service
   expect(report.errors).toEqual([]);
 });
 
-test("live monitoring detects bot blocking and invalid favicon responses", async () => {
+test("live monitoring detects bot blocking, missing profile links and invalid favicons", async () => {
   const report = await checkLive({
     log: () => {},
     fetchImpl: async (url, options) => {
       if (options.headers["User-Agent"] === "OAI-SearchBot")
         return new Response("Forbidden", { status: 403 });
+      if (
+        options.headers["User-Agent"] === "YandexBot" &&
+        url === seo.contentPageUrl("about", "ru")
+      )
+        return new Response("Forbidden", { status: 403 });
       if (new URL(url).pathname === "/favicon.png")
         return new Response("challenge page", {
           headers: { "Content-Type": "text/html" },
         });
-      return publicFixture(url, options);
+      const response = await publicFixture(url, options);
+      if (
+        options.headers["User-Agent"] === "ARMMATE-Search-Health" &&
+        url === seo.contentPageUrl("about", "en")
+      ) {
+        const html = await response.text();
+        return new Response(
+          html.replace(contacts.verifiedProfiles[0], "https://example.com/"),
+          { headers: response.headers },
+        );
+      }
+      return response;
     },
   });
   expect(report.healthy).toBe(false);
   expect(report.errors.some((error) => error.includes("OAI-SearchBot"))).toBe(
     true,
+  );
+  expect(report.errors).toContain(
+    `YandexBot: ${seo.contentPageUrl("about", "ru")} was blocked or returned an unexpected page`,
+  );
+  expect(report.errors).toContain(
+    `${seo.contentPageUrl("about", "en")}: Organization is missing verified profile ${contacts.verifiedProfiles[0]}`,
   );
   expect(
     report.errors.some((error) =>
