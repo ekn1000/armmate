@@ -213,7 +213,9 @@ test("review links open the localized form and prepare a private email", async (
       "/" + seo.contentPaths.contact[language] + "#reviews",
     );
     const section = page.locator("#reviews");
-    await expect(section.getByRole("heading")).toHaveText(copy.title);
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(
+      copy.title,
+    );
     await expect(
       section.getByRole("link", { name: copy.mapsLink }),
     ).toHaveAttribute("href", contacts.googleMapsProfile);
