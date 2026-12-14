@@ -59,14 +59,16 @@ for (const language of seo.languages) {
           "href",
           `mailto:${contacts.email}?subject=${encodeURIComponent(content.contact[language].review.emailSubject)}`,
         );
-        for (const { language: original, quotes } of content.contact[language]
-          .review.customerReviews) {
-          await expect(
-            page.locator(
-              `#reviews .review-quotes [lang="${original}"] blockquote`,
-            ),
-          ).toHaveText(quotes);
-        }
+        const quoteCards = page.locator("#reviews .review-quotes blockquote");
+        const originals = content.contact[language].review.customerReviews;
+        await expect(quoteCards).toHaveText(
+          originals.map(({ quote }) => quote),
+        );
+        expect(
+          await quoteCards.evaluateAll((cards) =>
+            cards.map((card) => card.lang),
+          ),
+        ).toEqual(originals.map(({ language }) => language));
       }
       const schema = JSON.parse(
         await page.locator("#structured-data").textContent(),

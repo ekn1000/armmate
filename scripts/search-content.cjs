@@ -4,28 +4,34 @@ const contactUpdated = "2026-12-14";
 
 const customerReviews = [
   {
+    language: "en",
+    quote:
+      "Our flight landed late, and we were a bit anxious about getting to the apartment. Before we flew, Armmate helped us figure out where to meet our driver and what to message our host about checking in after midnight. We had it all sorted before we landed.",
+  },
+  {
     language: "hy",
-    label: "Հայերեն",
-    quotes: [
-      "Մայրիկիս հետ էի եկել։ Երկար քայլել չի կարող, ու դժվար էր հասկանալ՝ որ տեղերն են իրեն հարմար։ Արմմեյթում օգնեցին օրվա պլանն այնպես կազմել, որ հասցնենք զբոսնել ու հանգստանալու ժամանակ էլ ունենանք։",
+    quote:
       "Հեռախոսս մոռացել էի սրճարանում։ Արմմեյթից զանգեցին, ճշտեցին, որ այնտեղ է, ու ասացին՝ երբ կարող եմ գնալ վերցնելու։ Էդ պահին շատ օգնեցին։",
-    ],
   },
   {
     language: "ru",
-    label: "Русский",
-    quotes: [
+    quote:
       "В Гюмри хотелось посмотреть старые дома и мастерские. Ребята прислали несколько адресов и подсказали, где можно заглянуть к мастерам. В одной мастерской мы в итоге провели почти час.",
+  },
+  {
+    language: "hy",
+    quote:
+      "Մայրիկիս հետ էի եկել։ Երկար քայլել չի կարող, ու դժվար էր հասկանալ՝ որ տեղերն են իրեն հարմար։ Արմմեյթում օգնեցին օրվա պլանն այնպես կազմել, որ հասցնենք զբոսնել ու հանգստանալու ժամանակ էլ ունենանք։",
+  },
+  {
+    language: "ru",
+    quote:
       "Мы собирались в Дилижан, но с утра зарядил дождь. Написали в Armmate, и нам предложили несколько вариантов на день в Ереване. В итоге сходили в музей, который сами бы вряд ли нашли.",
-    ],
   },
   {
     language: "en",
-    label: "English",
-    quotes: [
-      "Our flight landed late, and we were a bit anxious about getting to the apartment. Before we flew, Armmate helped us figure out where to meet our driver and what to message our host about checking in after midnight. We had it all sorted before we landed.",
+    quote:
       "I spent my first afternoon in Yerevan with a local companion from Armmate. We stopped at a market, took a coffee break, and changed our route when I spotted a bookshop I wanted to visit. I liked being able to decide as we went.",
-    ],
   },
 ];
 

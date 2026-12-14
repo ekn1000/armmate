@@ -19,8 +19,8 @@ function renderReviews(review) {
   const email = `mailto:${contacts.email}?subject=${encodeURIComponent(review.emailSubject)}`;
   const quotes = review.customerReviews
     .map(
-      ({ language, label, quotes }) =>
-        `<div lang="${escape(language)}"><h4>${escape(label)}</h4>${quotes.map((quote) => `<blockquote><p>${escape(quote)}</p></blockquote>`).join("")}</div>`,
+      ({ language, quote }) =>
+        `<blockquote lang="${escape(language)}"><p>${escape(quote)}</p></blockquote>`,
     )
     .join("");
   return `<section class="container contact-reviews" id="reviews" aria-labelledby="reviews-title">
