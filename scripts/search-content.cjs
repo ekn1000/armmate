@@ -1,5 +1,5 @@
 // Original service information, localized for three distinct search intents.
-const assistanceUpdated = "2026-12-01";
+const assistanceUpdated = "2026-12-14";
 
 module.exports = {
   assistance: {
@@ -36,6 +36,13 @@ module.exports = {
           paragraphs: [
             "Առցանց ասիստենտը քեզ չի պարտադրում խմբային ծրագիր կամ պարտադիր էքսկուրսիա։ Օրինակ՝ Գառնի այցելելու մտքի դեպքում կարող ես միասին քննարկել ճանապարհը, տրանսպորտը և կանգառները։ Եթե ցանկանում ես գիդ կամ էքսկուրսիա, կօգնենք գտնել համապատասխան տարբերակ։",
             "Տրանսպորտը, հյուրանոցը, տոմսերը և գործընկերների ծառայությունները առանձին ծախսեր են։ Ասիստենտի աջակցությունը դրանք ինքնաբերաբար չի ներառում։ Իսկ եթե ցանկանում ես, որ տեղացի մարդն անձամբ կողքիդ լինի, կարող ենք առանձին քննարկել ուղեկցումը։",
+          ],
+        },
+        {
+          title: "Երբ ճանապարհորդության ընթացքում ծրագրերդ փոխվում են",
+          paragraphs: [
+            "Եթե վարորդը չեղարկի ուղևորությունը, գրիր՝ որտեղից ուր ես գնալու, քանի հոգով եք և ամենաուշը երբ պետք է մեկնես։ Ասիստենտը կարող է օգնել գտնել այլ փոխադրում կամ վերանայել երթուղին։ Փոխադրման հասանելիությունն ու գինը ճշտվում են առանձին։",
+            "Եթե հյուրանոց հասնես ընդունարանի աշխատանքային ժամերից հետո, ուղարկիր ժամանման մոտավոր ժամը և հյուրանոցից ստացած պայմանները։ Ասիստենտը կարող է օգնել տեղական լեզվով ճշտել՝ հնարավո՞ր է ուշ ժամանել և ինչ անել հասնելիս։",
           ],
         },
         {
@@ -101,6 +108,13 @@ module.exports = {
           ],
         },
         {
+          title: "Если планы поездки изменились",
+          paragraphs: [
+            "Если водитель отменил поездку, напиши, откуда и куда нужно добраться, сколько вас человек и во сколько вам нужно выехать самое позднее. Ассистент может помочь найти другой транспорт или скорректировать маршрут. Наличие транспорта и стоимость поездки уточняются отдельно.",
+            "Если ты приедешь в отель после закрытия стойки регистрации, сообщи примерное время прибытия и условия, которые прислал отель. Ассистент может помочь уточнить на местном языке, возможно ли позднее заселение и что нужно сделать по прибытии.",
+          ],
+        },
+        {
           title: "Как получить индивидуальное предложение",
           paragraphs: [
             "Напиши даты поездки, число путешественников, свои интересы и то, в чём нужна помощь. Цена зависит от длительности пребывания, вида и объёма поддержки, а также от необходимости личного сопровождения.",
@@ -160,6 +174,13 @@ module.exports = {
           paragraphs: [
             "You do not have to join a group excursion or follow a fixed programme. If you want to visit Garni, for example, your assistant can help discuss the journey, transport and possible stops. If you would like a specialist guide, we can help find that separate service.",
             "Transport, accommodation, tickets and partner services have their own costs, separated from the assistance fee. Online support does not automatically include them. If you would like a local person physically beside you, personal companionship can be discussed separately.",
+          ],
+        },
+        {
+          title: "When your travel plans change in Armenia",
+          paragraphs: [
+            "If your driver cancels, send your pickup point, destination, group size and the latest time you can leave. Your assistant can help find another ride or adjust your itinerary. Transport availability and the fare are checked separately.",
+            "If you expect to reach your hotel after the front desk closes, send your estimated arrival time and the check-in instructions you received. Your assistant can help you ask in the local language whether late check-in is possible and what to do on arrival.",
           ],
         },
         {
