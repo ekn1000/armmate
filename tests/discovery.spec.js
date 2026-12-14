@@ -90,11 +90,17 @@ test("English and Russian language labels use the small Armenian subset", async 
   for (const lang of ["en", "ru"]) {
     await page.goto(`/${lang}/`);
     await page.evaluate(() => document.fonts.ready);
+    const navigationFont = await page
+      .locator('#languages [lang="hy"]')
+      .evaluate((label) => getComputedStyle(label).fontFamily);
+    expect(navigationFont).toMatch(/^["']?Armenian Navigation/);
   }
   expect(fonts.some((url) => url.endsWith("armenian-navigation.woff2"))).toBe(
     true,
   );
-  expect(fonts.some((url) => /armenian-(regular|bold)\.woff2$/.test(url))).toBe(
-    false,
+  // The mixed-language review uses the regular face for its Armenian text.
+  expect(fonts.some((url) => url.endsWith("armenian-regular.woff2"))).toBe(
+    true,
   );
+  expect(fonts.some((url) => url.endsWith("armenian-bold.woff2"))).toBe(false);
 });

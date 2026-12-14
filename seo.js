@@ -66,7 +66,7 @@
     },
   };
   const languages = Object.keys(paths);
-  const assetVersion = "feedback-2026-12-14";
+  const assetVersion = "reviews-2026-12-14";
   const guidePlaces = {
     planning: ["Armenia"],
     yerevan: ["Yerevan"],

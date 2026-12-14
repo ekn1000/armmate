@@ -15,14 +15,17 @@ const escape = (value) =>
   );
 const arrow = '<svg aria-hidden="true"><use href="#i-diagonal" /></svg>';
 
-function renderReviews(review) {
-  const email = `mailto:${contacts.email}?subject=${encodeURIComponent(review.emailSubject)}`;
-  const quotes = review.customerReviews
+function renderReviewQuotes(reviews) {
+  return reviews
     .map(
       ({ language, quote }) =>
         `<blockquote lang="${escape(language)}"><p>${escape(quote)}</p></blockquote>`,
     )
     .join("");
+}
+
+function renderReviews(review, heading) {
+  const email = `mailto:${contacts.email}?subject=${encodeURIComponent(review.emailSubject)}`;
   return `<section class="container contact-reviews" id="reviews" aria-labelledby="reviews-title">
     <div class="content-section">
       <h2 id="reviews-title">${escape(review.title)}</h2>
@@ -36,19 +39,14 @@ function renderReviews(review) {
       <noscript><p><a class="review-link" href="${escape(email)}">${escape(review.emailLink)}</a></p></noscript>
       <p><a class="review-link" href="${escape(contacts.googleMapsProfile)}">${escape(review.mapsLink)}</a></p>
     </div>
-    <div class="customer-reviews">
-      <h3>${escape(review.quotesTitle)}</h3>
-      <div class="review-quotes">${quotes}</div>
-    </div>
+    <section class="customer-reviews" id="customer-reviews" aria-labelledby="customer-reviews-title">
+      <h3 id="customer-reviews-title">${escape(heading)}</h3>
+      <div class="review-quotes">${renderReviewQuotes(review.customerReviews)}</div>
+    </section>
   </section>`;
 }
 
-module.exports = async function buildContentPages({
-  root,
-  homes,
-  translations,
-  output,
-}) {
+async function buildContentPages({ root, homes, translations, output }) {
   for (const family of Object.keys(seo.contentPaths)) {
     for (const language of seo.languages) {
       const route = seo.contentPaths[family][language];
@@ -108,7 +106,7 @@ module.exports = async function buildContentPages({
         family === "contact"
           ? hero +
             contactSection.outerHTML +
-            renderReviews(copy.review) +
+            renderReviews(copy.review, t.customerReviewsHeading) +
             article
           : hero + article + contactSection.outerHTML;
       document.body.classList.add("content-page");
@@ -181,4 +179,6 @@ module.exports = async function buildContentPages({
       );
     }
   }
-};
+}
+
+module.exports = { buildContentPages, renderReviewQuotes };

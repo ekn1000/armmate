@@ -424,7 +424,6 @@ module.exports = {
         emailLink: "Կարծիք ուղարկել էլ. փոստով",
         emailSubject: "Կարծիք արմմեյթի մասին",
         mapsLink: "Հրապարակային կարծիք թողնել Google Maps-ում",
-        quotesTitle: "Հաճախորդների կարծիքներ",
         customerReviews,
       },
       sections: [
@@ -475,7 +474,6 @@ module.exports = {
         emailLink: "Отправить отзыв по почте",
         emailSubject: "Отзыв об арммейте",
         mapsLink: "Оставить публичный отзыв в Google Картах",
-        quotesTitle: "Отзывы клиентов",
         customerReviews,
       },
       sections: [
@@ -527,7 +525,6 @@ module.exports = {
         emailLink: "Send feedback by email",
         emailSubject: "Feedback about Armmate",
         mapsLink: "Leave a public review on Google Maps",
-        quotesTitle: "Customer reviews",
         customerReviews,
       },
       sections: [

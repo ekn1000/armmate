@@ -6,7 +6,10 @@ const { parseHTML, DOMParser } = require("linkedom");
 const prettier = require("prettier");
 const seo = require("../seo.js");
 const contacts = require("../site-config.js");
-const buildContentPages = require("./build-content-pages.cjs");
+const {
+  buildContentPages,
+  renderReviewQuotes,
+} = require("./build-content-pages.cjs");
 const crawlerPolicy = require("./crawler-policy.cjs");
 const allContent = require("./search-content.cjs");
 
@@ -112,6 +115,9 @@ async function build() {
       );
     $(".menu-toggle").setAttribute("aria-label", t.menu);
     $(".filters").setAttribute("aria-label", t.categoriesLabel);
+    $("#home-review-quotes").innerHTML = renderReviewQuotes(
+      allContent.contact[language].review.customerReviews.slice(0, 3),
+    );
     document.querySelectorAll("[data-content-link]").forEach((link) => {
       link.setAttribute(
         "href",
