@@ -53,7 +53,9 @@ The contact section contains `https://wa.me/37491110799`, `https://t.me/armmate_
 
 A compact button stays in the bottom-right corner and expands to the same three contact links. The native disclosure works without JavaScript; JavaScript adds Escape, outside-click and focus-leaving dismissal. Both contact locations use `site-config.js`.
 
-There is no enquiry form, generated draft, clipboard/download workflow, booking or online payment. Visitors choose WhatsApp, Telegram or email and write their own message. Requirements, prices and terms are discussed personally. No message is sent automatically. Automated checks inspect the destinations without contacting recipients.
+For travel enquiries, visitors choose WhatsApp, Telegram or email and write their own message. Requirements, prices and terms are discussed personally. Automated checks inspect the destinations without contacting recipients.
+
+The contact pages also have a customer feedback section. It opens a private email draft in the visitor’s own mail app and links to the verified Google Maps profile for public reviews.
 
 The website stores only the language preference in local storage. Public contact configuration must never contain passwords or credentials.
 

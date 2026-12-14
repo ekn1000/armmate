@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7f6f0" />
     <title>Контакты арммейта — Telegram, WhatsApp и email</title>
 
-    <link rel="stylesheet" href="../../styles.css?v=identity-2026-11-25" />
+    <link rel="stylesheet" href="../../styles.css?v=feedback-2026-12-14" />
 
     <link type="image/png" sizes="192x192" href="/favicon.png" rel="icon" />
     <link
@@ -44,8 +44,8 @@
       rel="preload"
     />
 
-    <script defer src="../../content.js?v=identity-2026-11-25"></script>
-    <script defer src="../../analytics.js?v=identity-2026-11-25"></script>
+    <script defer src="../../content.js?v=feedback-2026-12-14"></script>
+    <script defer src="../../analytics.js?v=feedback-2026-12-14"></script>
     <meta
       content="Свяжись с арммейтом для персональной помощи туристам в Армении. Telegram: @armmate_support, WhatsApp и почта armmate.support@gmail.com. Обсудим твою поездку."
       name="description"
@@ -454,6 +454,107 @@
           </p>
         </div>
       </section>
+      <section
+        class="container contact-reviews"
+        id="reviews"
+        aria-labelledby="reviews-title"
+      >
+        <div class="content-section">
+          <h2 id="reviews-title">Поделись своим отзывом</h2>
+          <p>
+            Пользовался помощью арммейта? Расскажи на удобном тебе языке, что
+            тебе помогло и что мы можем улучшить.
+          </p>
+          <form
+            class="review-form"
+            data-review-form=""
+            data-review-email="mailto:armmate.support@gmail.com?subject=%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%20%D0%BE%D0%B1%20%D0%B0%D1%80%D0%BC%D0%BC%D0%B5%D0%B9%D1%82%D0%B5"
+            hidden
+          >
+            <label for="review-text">Твой отзыв</label>
+            <textarea
+              id="review-text"
+              name="review"
+              required
+              maxlength="500"
+              aria-describedby="review-instructions"
+            ></textarea>
+            <p id="review-instructions">
+              Открой письмо и отправь отзыв нам лично.
+            </p>
+            <button class="button button-small" type="submit">
+              Открыть письмо
+            </button>
+          </form>
+          <noscript
+            ><p>
+              <a
+                class="review-link"
+                href="mailto:armmate.support@gmail.com?subject=%D0%9E%D1%82%D0%B7%D1%8B%D0%B2%20%D0%BE%D0%B1%20%D0%B0%D1%80%D0%BC%D0%BC%D0%B5%D0%B9%D1%82%D0%B5"
+                >Отправить отзыв по почте</a
+              >
+            </p></noscript
+          >
+          <p>
+            <a
+              class="review-link"
+              href="https://www.google.com/maps/place/armmate/data=!4m2!3m1!1s0x0:0xd6718f4fe13d50b7"
+              >Оставить публичный отзыв в Google Картах</a
+            >
+          </p>
+        </div>
+        <div class="customer-reviews">
+          <h3>Отзывы клиентов</h3>
+          <div class="review-quotes">
+            <blockquote lang="en">
+              <p>
+                Our flight landed late, and we were a bit anxious about getting
+                to the apartment. Before we flew, Armmate helped us figure out
+                where to meet our driver and what to message our host about
+                checking in after midnight. We had it all sorted before we
+                landed.
+              </p>
+            </blockquote>
+            <blockquote lang="hy">
+              <p>
+                Հեռախոսս մոռացել էի սրճարանում։ Արմմեյթից զանգեցին, ճշտեցին, որ
+                այնտեղ է, ու ասացին՝ երբ կարող եմ գնալ վերցնելու։ Էդ պահին շատ
+                օգնեցին։
+              </p>
+            </blockquote>
+            <blockquote lang="ru">
+              <p>
+                В Гюмри хотелось посмотреть старые дома и мастерские. Ребята
+                прислали несколько адресов и подсказали, где можно заглянуть к
+                мастерам. В одной мастерской мы в итоге провели почти час.
+              </p>
+            </blockquote>
+            <blockquote lang="hy">
+              <p>
+                Մայրիկիս հետ էի եկել։ Երկար քայլել չի կարող, ու դժվար էր
+                հասկանալ՝ որ տեղերն են իրեն հարմար։ Արմմեյթում օգնեցին օրվա
+                պլանն այնպես կազմել, որ հասցնենք զբոսնել ու հանգստանալու ժամանակ
+                էլ ունենանք։
+              </p>
+            </blockquote>
+            <blockquote lang="ru">
+              <p>
+                Мы собирались в Дилижан, но с утра зарядил дождь. Написали в
+                Armmate, и нам предложили несколько вариантов на день в Ереване.
+                В итоге сходили в музей, который сами бы вряд ли нашли.
+              </p>
+            </blockquote>
+            <blockquote lang="en">
+              <p>
+                I spent my first afternoon in Yerevan with a local companion
+                from Armmate. We stopped at a market, took a coffee break, and
+                changed our route when I spotted a bookshop I wanted to visit. I
+                liked being able to decide as we went.
+              </p>
+            </blockquote>
+          </div>
+        </div>
+      </section>
       <article
         class="container content-sections"
         aria-labelledby="content-title"
@@ -557,13 +658,21 @@
             ><span class="footer-separator">/</span
             ><span data-t="demoLabel">Персональная помощь в Армении</span></span
           >
-          <a
-            class="footer-about"
-            data-content-link="about"
-            data-t="aboutLink"
-            href="../../ru/ob-armmeyte/"
-            >О нас</a
-          >
+          <div class="footer-links">
+            <a
+              data-content-link="about"
+              data-t="aboutLink"
+              href="../../ru/ob-armmeyte/"
+              >О нас</a
+            >
+            <a
+              data-content-link="contact"
+              data-content-fragment="#reviews"
+              data-t="reviewLink"
+              href="../../ru/kontakty/#reviews"
+              >Оставить отзыв</a
+            >
+          </div>
         </div>
       </div>
     </footer>

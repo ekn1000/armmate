@@ -1,4 +1,5 @@
 const { test, expect } = require("@playwright/test");
+const contacts = require("../site-config.js");
 const seo = require("../seo.js");
 const content = require("../scripts/search-content.cjs");
 
@@ -45,8 +46,30 @@ for (const language of seo.languages) {
         "mailto:armmate.support@gmail.com",
       );
       await expect(
-        page.locator("form, input, textarea, select, a[href^='tel:']"),
+        page.locator(
+          "form:not([data-review-form]), input, textarea:not(#review-text), select, a[href^='tel:']",
+        ),
       ).toHaveCount(0);
+      await expect(page.locator("[data-review-form]")).toHaveCount(
+        family === "contact" ? 1 : 0,
+      );
+      if (family === "contact") {
+        await expect(page.locator("[data-review-form]")).toBeHidden();
+        await expect(page.locator("#reviews noscript a")).toHaveAttribute(
+          "href",
+          `mailto:${contacts.email}?subject=${encodeURIComponent(content.contact[language].review.emailSubject)}`,
+        );
+        const quoteCards = page.locator("#reviews .review-quotes blockquote");
+        const originals = content.contact[language].review.customerReviews;
+        await expect(quoteCards).toHaveText(
+          originals.map(({ quote }) => quote),
+        );
+        expect(
+          await quoteCards.evaluateAll((cards) =>
+            cards.map((card) => card.lang),
+          ),
+        ).toEqual(originals.map(({ language }) => language));
+      }
       const schema = JSON.parse(
         await page.locator("#structured-data").textContent(),
       );
@@ -156,11 +179,65 @@ test("home-page service links follow the selected language", async ({
       "planning",
     ]) {
       const href = await page
-        .locator(`[data-content-link="${family}"]`)
+        .locator(`[data-content-link="${family}"]:not([data-content-fragment])`)
         .getAttribute("href");
       expect(new URL(href, page.url()).pathname).toBe(
         "/" + seo.contentPaths[family][language],
       );
     }
+  }
+});
+
+test("review links open the localized form and prepare a private email", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const click = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function () {
+      if (this.protocol === "mailto:") {
+        document.body.dataset.testReviewEmail = this.href;
+        return;
+      }
+      click.call(this);
+    };
+  });
+
+  const notes = {
+    hy: "Շնորհակալություն։\nՕգնեցիք ճշտել երթուղին։",
+    ru: "Спасибо!\nПомогли уточнить маршрут.",
+    en: "Thank you!\nThe route & timing were helpful.",
+  };
+  for (const language of seo.languages) {
+    const copy = content.contact[language].review;
+    await page.goto("/" + seo.paths[language]);
+    await page.locator('[data-content-fragment="#reviews"]').click();
+    expect(new URL(page.url()).pathname + new URL(page.url()).hash).toBe(
+      "/" + seo.contentPaths.contact[language] + "#reviews",
+    );
+    const section = page.locator("#reviews");
+    await expect(section.getByRole("heading", { level: 2 })).toHaveText(
+      copy.title,
+    );
+    await expect(
+      section.getByRole("link", { name: copy.mapsLink }),
+    ).toHaveAttribute("href", contacts.googleMapsProfile);
+    const field = section.getByRole("textbox", { name: copy.label });
+    const send = section.getByRole("button", { name: copy.openEmail });
+    await field.fill("   ");
+    await send.click();
+    await expect(field).toHaveValue("");
+    expect(
+      await page.locator("body").getAttribute("data-test-review-email"),
+    ).toBeNull();
+    await field.fill(notes[language]);
+    await send.click();
+    const email = new URL(
+      await page.locator("body").getAttribute("data-test-review-email"),
+    );
+    expect(email.pathname).toBe(contacts.email);
+    expect(email.searchParams.get("subject")).toBe(copy.emailSubject);
+    expect(email.searchParams.get("body")).toBe(
+      notes[language].replace(/\n/g, "\r\n"),
+    );
   }
 });

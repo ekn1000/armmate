@@ -39,3 +39,23 @@ document.addEventListener("focusin", (event) => {
 contactWidget.addEventListener("click", (event) => {
   if (event.target.closest("[data-quick-channel]")) closeContacts(true);
 });
+
+const reviewForm = document.querySelector("[data-review-form]");
+if (reviewForm) {
+  const review = reviewForm.elements.review;
+  reviewForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const message = review.value.trim();
+    if (!message) {
+      review.value = "";
+      review.reportValidity();
+      return;
+    }
+
+    const email = document.createElement("a");
+    const body = encodeURIComponent(message.replace(/\n/g, "\r\n"));
+    email.href = reviewForm.dataset.reviewEmail + "&body=" + body;
+    email.click();
+  });
+  reviewForm.hidden = false;
+}
