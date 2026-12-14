@@ -1,6 +1,6 @@
 window.ARMMATE_TRANSLATIONS = {
   hy: {
-    updated: "2026-12-01",
+    updated: "2026-12-14",
     title: "Տուրիստների աջակցություն Հայաստանում․ անձնական ասիստենտ | արմմեյթ",
     description:
       "Անձնական ասիստենտ Հայաստանում՝ խորհուրդներ, տրանսպորտի և ամրագրումների կազմակերպման օգնություն։ Առցանց աջակցություն ու ընտրովի ուղեկցում՝ քո կարիքներով։",
@@ -29,6 +29,8 @@ window.ARMMATE_TRANSLATIONS = {
       "արմմեյթը Հայաստանում զբոսաշրջիկների անձնական աջակցության ծառայություն է։ Քո տեղացի ասիստենտն օգնում է խորհուրդների, տրանսպորտի կազմակերպման, ամրագրումների և առօրյա հարցերում, որպեսզի ճանապարհորդես քո ձևով։",
     aboutLink: "Մեր մասին",
     reviewLink: "Կարծիք թողնել",
+    customerReviewsHeading: "Հաճախորդների կարծիքներ",
+    allReviewsLink: "Կարդալ բոլոր կարծիքները",
     introSub:
       "արմմեյթը անձնական աջակցության ծառայություն է, ոչ թե ավանդական տուրիստական գործակալություն կամ միայն էքսկուրսիաների ամրագրման հարթակ։ Դու ես որոշում՝ ուր գնալ և երբ օգնություն ստանալ։",
     value1Title: "Մեկ վստահելի կապ",
@@ -283,7 +285,7 @@ window.ARMMATE_TRANSLATIONS = {
       "Կապի հղումներն ու այս էջի բովանդակությունը հասանելի են նաև առանց JavaScript-ի։",
   },
   ru: {
-    updated: "2026-12-01",
+    updated: "2026-12-14",
     title: "Помощь туристам в Армении — личный ассистент | арммейт",
     description:
       "Персональная помощь туристам в Армении: местные советы, транспорт, бронирования и общение. Онлайн-ассистент и сопровождение по желанию с индивидуальной ценой.",
@@ -312,6 +314,8 @@ window.ARMMATE_TRANSLATIONS = {
       "арммейт — сервис персональной помощи туристам в Армении. Местный ассистент помогает с рекомендациями, организацией транспорта, бронированиями и повседневными вопросами, пока ты путешествуешь в своём ритме.",
     aboutLink: "О нас",
     reviewLink: "Оставить отзыв",
+    customerReviewsHeading: "Отзывы клиентов",
+    allReviewsLink: "Читать все отзывы",
     introSub:
       "арммейт — сервис персональной помощи, а не традиционное турагентство или просто платформа бронирования экскурсий. Ты решаешь, куда идти и когда нужна поддержка.",
     value1Title: "Один надёжный контакт",
@@ -564,7 +568,7 @@ window.ARMMATE_TRANSLATIONS = {
       "Содержание этой страницы и ссылки для связи доступны без JavaScript.",
   },
   en: {
-    updated: "2026-12-01",
+    updated: "2026-12-14",
     title: "Armenia Travel Assistant & Local Tourist Support | ARMMATE",
     description:
       "Explore Armenia independently with a local assistant. Get help with transport, reservations and everyday questions, plus optional in-person companionship.",
@@ -594,6 +598,8 @@ window.ARMMATE_TRANSLATIONS = {
       "ARMMATE is a personal tourist assistance service in Armenia. Your local assistant helps with recommendations, transport arrangements, reservations and everyday travel questions while you explore at your own pace.",
     aboutLink: "About Armmate",
     reviewLink: "Leave a review",
+    customerReviewsHeading: "Customer reviews",
+    allReviewsLink: "Read all reviews",
     introSub:
       "ARMMATE is a personal assistance service, rather than a traditional tour agency or simply an excursion booking platform. You choose where to go and when you’d like a helping hand.",
     value1Title: "One reliable local contact",

@@ -188,6 +188,35 @@ test("home-page service links follow the selected language", async ({
   }
 });
 
+test("the homepage previews original reviews and links directly to the full list", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  for (const language of seo.languages) {
+    const originals = content.contact[language].review.customerReviews;
+    await page.goto("/" + seo.paths[language]);
+    const preview = page.locator("#home-review-quotes blockquote");
+    const sample = originals.slice(0, 3);
+    await expect(preview).toHaveText(sample.map(({ quote }) => quote));
+    expect(
+      await preview.evaluateAll((cards) => cards.map((card) => card.lang)),
+    ).toEqual(sample.map(({ language: original }) => original));
+    await page
+      .locator('.home-reviews [data-content-fragment="#customer-reviews"]')
+      .click();
+    await expect(page).toHaveURL(
+      new RegExp(
+        "/" + seo.contentPaths.contact[language] + "#customer-reviews$",
+      ),
+    );
+    await expect(page.locator("#customer-reviews blockquote")).toHaveCount(
+      originals.length,
+    );
+  }
+  await context.close();
+});
+
 test("review links open the localized form and prepare a private email", async ({
   page,
 }) => {
