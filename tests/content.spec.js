@@ -213,6 +213,7 @@ test("the homepage previews original reviews and links directly to the full list
     await expect(page.locator("#customer-reviews blockquote")).toHaveCount(
       originals.length,
     );
+    await expect(page.locator("#customer-reviews-title")).toBeInViewport();
   }
   await context.close();
 });
