@@ -1,5 +1,33 @@
 // Original service information, localized for three distinct search intents.
 const assistanceUpdated = "2026-12-01";
+const contactUpdated = "2026-12-14";
+
+const customerReviews = [
+  {
+    language: "hy",
+    label: "Հայերեն",
+    quotes: [
+      "Մայրիկիս հետ էի եկել։ Երկար քայլել չի կարող, ու դժվար էր հասկանալ՝ որ տեղերն են իրեն հարմար։ Արմմեյթում օգնեցին օրվա պլանն այնպես կազմել, որ հասցնենք զբոսնել ու հանգստանալու ժամանակ էլ ունենանք։",
+      "Հեռախոսս մոռացել էի սրճարանում։ Արմմեյթից զանգեցին, ճշտեցին, որ այնտեղ է, ու ասացին՝ երբ կարող եմ գնալ վերցնելու։ Էդ պահին շատ օգնեցին։",
+    ],
+  },
+  {
+    language: "ru",
+    label: "Русский",
+    quotes: [
+      "В Гюмри хотелось посмотреть старые дома и мастерские. Ребята прислали несколько адресов и подсказали, где можно заглянуть к мастерам. В одной мастерской мы в итоге провели почти час.",
+      "Мы собирались в Дилижан, но с утра зарядил дождь. Написали в Armmate, и нам предложили несколько вариантов на день в Ереване. В итоге сходили в музей, который сами бы вряд ли нашли.",
+    ],
+  },
+  {
+    language: "en",
+    label: "English",
+    quotes: [
+      "Our flight landed late, and we were a bit anxious about getting to the apartment. Before we flew, Armmate helped us figure out where to meet our driver and what to message our host about checking in after midnight. We had it all sorted before we landed.",
+      "I spent my first afternoon in Yerevan with a local companion from Armmate. We stopped at a market, took a coffee break, and changed our route when I spotted a bookshop I wanted to visit. I liked being able to decide as we went.",
+    ],
+  },
+];
 
 module.exports = {
   assistance: {
@@ -374,11 +402,25 @@ module.exports = {
   },
   contact: {
     hy: {
+      updated: contactUpdated,
       title: "Կապ արմմեյթի հետ — Telegram, WhatsApp և էլ. փոստ",
       description:
         "Կապվիր արմմեյթի հետ՝ Հայաստանում անձնական տուրիստական աջակցության համար։ Telegram՝ @armmate_support, WhatsApp և armmate.support@gmail.com։",
       h1: "Կապ արմմեյթի հետ",
       lead: "Պատմիր քո այցի մասին և նշիր՝ ինչպիսի տեղական օգնություն ես փնտրում Հայաստանում։ Գրիր Telegram-ով, WhatsApp-ով կամ էլ. փոստով․ անհատական առաջարկը կքննարկենք զրույցում։",
+      review: {
+        title: "Կիսվիր քո կարծիքով",
+        prompt:
+          "Օգտվե՞լ ես արմմեյթի աջակցությունից։ Գրի՛ր քեզ հարմար լեզվով՝ ինչն օգնեց քեզ և ինչ կարող ենք բարելավել։",
+        label: "Քո կարծիքը",
+        emailInstructions: "Բացիր էլ. նամակը և ուղարկիր կարծիքդ մեզ անձամբ։",
+        openEmail: "Բացել էլ. նամակը",
+        emailLink: "Կարծիք ուղարկել էլ. փոստով",
+        emailSubject: "Կարծիք արմմեյթի մասին",
+        mapsLink: "Հրապարակային կարծիք թողնել Google Maps-ում",
+        quotesTitle: "Հաճախորդների կարծիքներ",
+        customerReviews,
+      },
       sections: [
         {
           title: "Ինչ գրել առաջին հաղորդագրության մեջ",
@@ -411,11 +453,25 @@ module.exports = {
       ],
     },
     ru: {
+      updated: contactUpdated,
       title: "Контакты арммейта — Telegram, WhatsApp и email",
       description:
         "Свяжись с арммейтом для персональной помощи туристам в Армении. Telegram: @armmate_support, WhatsApp и почта armmate.support@gmail.com. Обсудим твою поездку.",
       h1: "Контакты арммейта",
       lead: "Расскажи о своей поездке и местной помощи, которая тебе нужна в Армении. Напиши в Telegram, WhatsApp или по электронной почте — индивидуальное предложение обсудим в разговоре.",
+      review: {
+        title: "Поделись своим отзывом",
+        prompt:
+          "Пользовался помощью арммейта? Расскажи на удобном тебе языке, что тебе помогло и что мы можем улучшить.",
+        label: "Твой отзыв",
+        emailInstructions: "Открой письмо и отправь отзыв нам лично.",
+        openEmail: "Открыть письмо",
+        emailLink: "Отправить отзыв по почте",
+        emailSubject: "Отзыв об арммейте",
+        mapsLink: "Оставить публичный отзыв в Google Картах",
+        quotesTitle: "Отзывы клиентов",
+        customerReviews,
+      },
       sections: [
         {
           title: "Что написать в первом сообщении",
@@ -448,11 +504,26 @@ module.exports = {
       ],
     },
     en: {
+      updated: contactUpdated,
       title: "Contact ARMMATE — Telegram, WhatsApp and Email",
       description:
         "Contact ARMMATE for personal travel assistance in Armenia. Telegram: @armmate_support, WhatsApp or armmate.support@gmail.com. Tell us about your trip.",
       h1: "Contact ARMMATE",
       lead: "Tell us about your visit and the local help you would like in Armenia. Message us through Telegram, WhatsApp or email and we will discuss your personal offer in the conversation.",
+      review: {
+        title: "Share your feedback",
+        prompt:
+          "Have you used Armmate? Tell us in your preferred language what helped and what we could improve.",
+        label: "Your feedback",
+        emailInstructions:
+          "Open the email draft and send your feedback to us privately.",
+        openEmail: "Open email draft",
+        emailLink: "Send feedback by email",
+        emailSubject: "Feedback about Armmate",
+        mapsLink: "Leave a public review on Google Maps",
+        quotesTitle: "Customer reviews",
+        customerReviews,
+      },
       sections: [
         {
           title: "What to include in your first message",

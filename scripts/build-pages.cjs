@@ -116,7 +116,8 @@ async function build() {
       link.setAttribute(
         "href",
         prefix +
-          seo.contentPaths[link.getAttribute("data-content-link")][language],
+          seo.contentPaths[link.getAttribute("data-content-link")][language] +
+          (link.getAttribute("data-content-fragment") || ""),
       );
     });
     document.querySelectorAll("[data-lang]").forEach((el) => {

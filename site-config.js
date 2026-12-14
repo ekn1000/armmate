@@ -6,15 +6,16 @@
   const digits = phone.slice(1);
   const email = "armmate.support@gmail.com";
   const telegramUsername = "armmate_support";
+  // Official Maps profile checked against the business name, website and contacts.
+  const googleMapsProfile =
+    "https://www.google.com/maps/place/armmate/data=!4m2!3m1!1s0x0:0xd6718f4fe13d50b7";
   const contact = Object.freeze({
     email,
+    googleMapsProfile,
     searchConsoleVerification: "",
     yandexVerification: "",
     bingVerification: "",
-    // Official Maps profile checked against the business name, website and contacts.
-    verifiedProfiles: Object.freeze([
-      "https://www.google.com/maps/place/armmate/data=!4m2!3m1!1s0x0:0xd6718f4fe13d50b7",
-    ]),
+    verifiedProfiles: Object.freeze([googleMapsProfile]),
     channels: Object.freeze([
       Object.freeze({
         id: "whatsapp",

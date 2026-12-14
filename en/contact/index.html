@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7f6f0" />
     <title>Contact ARMMATE — Telegram, WhatsApp and Email</title>
 
-    <link rel="stylesheet" href="../../styles.css?v=identity-2026-11-25" />
+    <link rel="stylesheet" href="../../styles.css?v=feedback-2026-12-14" />
 
     <link type="image/png" sizes="192x192" href="/favicon.png" rel="icon" />
     <link
@@ -44,8 +44,8 @@
       rel="preload"
     />
 
-    <script defer src="../../content.js?v=identity-2026-11-25"></script>
-    <script defer src="../../analytics.js?v=identity-2026-11-25"></script>
+    <script defer src="../../content.js?v=feedback-2026-12-14"></script>
+    <script defer src="../../analytics.js?v=feedback-2026-12-14"></script>
     <meta
       content="Contact ARMMATE for personal travel assistance in Armenia. Telegram: @armmate_support, WhatsApp or armmate.support@gmail.com. Tell us about your trip."
       name="description"
@@ -459,6 +459,117 @@
           </p>
         </div>
       </section>
+      <section
+        class="container contact-reviews"
+        id="reviews"
+        aria-labelledby="reviews-title"
+      >
+        <div class="content-section">
+          <h2 id="reviews-title">Share your feedback</h2>
+          <p>
+            Have you used Armmate? Tell us in your preferred language what
+            helped and what we could improve.
+          </p>
+          <form
+            class="review-form"
+            data-review-form=""
+            data-review-email="mailto:armmate.support@gmail.com?subject=Feedback%20about%20Armmate"
+            hidden
+          >
+            <label for="review-text">Your feedback</label>
+            <textarea
+              id="review-text"
+              name="review"
+              required
+              maxlength="500"
+              aria-describedby="review-instructions"
+            ></textarea>
+            <p id="review-instructions">
+              Open the email draft and send your feedback to us privately.
+            </p>
+            <button class="button button-small" type="submit">
+              Open email draft
+            </button>
+          </form>
+          <noscript
+            ><p>
+              <a
+                class="review-link"
+                href="mailto:armmate.support@gmail.com?subject=Feedback%20about%20Armmate"
+                >Send feedback by email</a
+              >
+            </p></noscript
+          >
+          <p>
+            <a
+              class="review-link"
+              href="https://www.google.com/maps/place/armmate/data=!4m2!3m1!1s0x0:0xd6718f4fe13d50b7"
+              >Leave a public review on Google Maps</a
+            >
+          </p>
+        </div>
+        <div class="customer-reviews">
+          <h3>Customer reviews</h3>
+          <div class="review-quotes">
+            <div lang="hy">
+              <h4>Հայերեն</h4>
+              <blockquote>
+                <p>
+                  Մայրիկիս հետ էի եկել։ Երկար քայլել չի կարող, ու դժվար էր
+                  հասկանալ՝ որ տեղերն են իրեն հարմար։ Արմմեյթում օգնեցին օրվա
+                  պլանն այնպես կազմել, որ հասցնենք զբոսնել ու հանգստանալու
+                  ժամանակ էլ ունենանք։
+                </p>
+              </blockquote>
+              <blockquote>
+                <p>
+                  Հեռախոսս մոռացել էի սրճարանում։ Արմմեյթից զանգեցին, ճշտեցին,
+                  որ այնտեղ է, ու ասացին՝ երբ կարող եմ գնալ վերցնելու։ Էդ պահին
+                  շատ օգնեցին։
+                </p>
+              </blockquote>
+            </div>
+            <div lang="ru">
+              <h4>Русский</h4>
+              <blockquote>
+                <p>
+                  В Гюмри хотелось посмотреть старые дома и мастерские. Ребята
+                  прислали несколько адресов и подсказали, где можно заглянуть к
+                  мастерам. В одной мастерской мы в итоге провели почти час.
+                </p>
+              </blockquote>
+              <blockquote>
+                <p>
+                  Мы собирались в Дилижан, но с утра зарядил дождь. Написали в
+                  Armmate, и нам предложили несколько вариантов на день в
+                  Ереване. В итоге сходили в музей, который сами бы вряд ли
+                  нашли.
+                </p>
+              </blockquote>
+            </div>
+            <div lang="en">
+              <h4>English</h4>
+              <blockquote>
+                <p>
+                  Our flight landed late, and we were a bit anxious about
+                  getting to the apartment. Before we flew, Armmate helped us
+                  figure out where to meet our driver and what to message our
+                  host about checking in after midnight. We had it all sorted
+                  before we landed.
+                </p>
+              </blockquote>
+              <blockquote>
+                <p>
+                  I spent my first afternoon in Yerevan with a local companion
+                  from Armmate. We stopped at a market, took a coffee break, and
+                  changed our route when I spotted a bookshop I wanted to visit.
+                  I liked being able to decide as we went.
+                </p>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
       <article
         class="container content-sections"
         aria-labelledby="content-title"
@@ -562,13 +673,21 @@
               >Personal assistance in Armenia</span
             ></span
           >
-          <a
-            class="footer-about"
-            data-content-link="about"
-            data-t="aboutLink"
-            href="../../en/about-armmate/"
-            >About Armmate</a
-          >
+          <div class="footer-links">
+            <a
+              data-content-link="about"
+              data-t="aboutLink"
+              href="../../en/about-armmate/"
+              >About Armmate</a
+            >
+            <a
+              data-content-link="contact"
+              data-content-fragment="#reviews"
+              data-t="reviewLink"
+              href="../../en/contact/#reviews"
+              >Leave a review</a
+            >
+          </div>
         </div>
       </div>
     </footer>

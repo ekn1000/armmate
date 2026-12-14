@@ -2,6 +2,7 @@ const { parseHTML } = require("linkedom");
 const prettier = require("prettier");
 const path = require("node:path");
 const seo = require("../seo.js");
+const contacts = require("../site-config.js");
 const content = require("./search-content.cjs");
 
 const escape = (value) =>
@@ -13,6 +14,34 @@ const escape = (value) =>
       ],
   );
 const arrow = '<svg aria-hidden="true"><use href="#i-diagonal" /></svg>';
+
+function renderReviews(review) {
+  const email = `mailto:${contacts.email}?subject=${encodeURIComponent(review.emailSubject)}`;
+  const quotes = review.customerReviews
+    .map(
+      ({ language, label, quotes }) =>
+        `<div lang="${escape(language)}"><h4>${escape(label)}</h4>${quotes.map((quote) => `<blockquote><p>${escape(quote)}</p></blockquote>`).join("")}</div>`,
+    )
+    .join("");
+  return `<section class="container contact-reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="content-section">
+      <h2 id="reviews-title">${escape(review.title)}</h2>
+      <p>${escape(review.prompt)}</p>
+      <form class="review-form" data-review-form data-review-email="${escape(email)}" hidden>
+        <label for="review-text">${escape(review.label)}</label>
+        <textarea id="review-text" name="review" required maxlength="500" aria-describedby="review-instructions"></textarea>
+        <p id="review-instructions">${escape(review.emailInstructions)}</p>
+        <button class="button button-small" type="submit">${escape(review.openEmail)}</button>
+      </form>
+      <noscript><p><a class="review-link" href="${escape(email)}">${escape(review.emailLink)}</a></p></noscript>
+      <p><a class="review-link" href="${escape(contacts.googleMapsProfile)}">${escape(review.mapsLink)}</a></p>
+    </div>
+    <div class="customer-reviews">
+      <h3>${escape(review.quotesTitle)}</h3>
+      <div class="review-quotes">${quotes}</div>
+    </div>
+  </section>`;
+}
 
 module.exports = async function buildContentPages({
   root,
@@ -77,7 +106,10 @@ module.exports = async function buildContentPages({
       const article = `<article class="container content-sections" aria-labelledby="content-title">${sections}</article>${destinations}<section class="container content-faq" id="faq"><h2>${escape(t.faqHeading)}</h2><div class="faq-list">${copy.faq.map(([question, answer]) => `<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join("")}</div></section>${sources}<section class="container content-related"><h2>${escape(t.relatedTitle)}</h2><div>${related}</div></section>`;
       $("main").innerHTML =
         family === "contact"
-          ? hero + contactSection.outerHTML + article
+          ? hero +
+            contactSection.outerHTML +
+            renderReviews(copy.review) +
+            article
           : hero + article + contactSection.outerHTML;
       document.body.classList.add("content-page");
       $("h1").id = "content-title";
@@ -108,7 +140,9 @@ module.exports = async function buildContentPages({
         const targetFamily = link.getAttribute("data-content-link");
         link.setAttribute(
           "href",
-          prefix + seo.contentPaths[targetFamily][language],
+          prefix +
+            seo.contentPaths[targetFamily][language] +
+            (link.getAttribute("data-content-fragment") || ""),
         );
       });
       document

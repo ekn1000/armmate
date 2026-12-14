@@ -106,7 +106,8 @@ function setLanguage(next, updateUrl = true) {
   $(".filters").setAttribute("aria-label", t.categoriesLabel);
   $$("[data-content-link]").forEach((link) => {
     link.href = new URL(
-      seo.contentPaths[link.dataset.contentLink][language],
+      seo.contentPaths[link.dataset.contentLink][language] +
+        (link.dataset.contentFragment || ""),
       siteRoot,
     ).href;
   });
